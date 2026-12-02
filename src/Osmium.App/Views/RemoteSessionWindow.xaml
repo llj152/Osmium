@@ -155,13 +155,15 @@
             </Border>
 
 
+            <!-- 全屏顶部悬停触发条已停用：不再用鼠标触顶唤出标题栏，
+                 顶部像素完全透传给远端画面，改用 Ctrl+Alt+Shift+H 手动唤出/收起。 -->
             <Border x:Name="FullscreenTopHoverTrigger"
-                    Height="6"
+                    Height="0"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Top"
                     Background="Transparent"
-                    Visibility="Collapsed"
-                    PointerEntered="FullscreenTopHoverTrigger_PointerEntered" />
+                    IsHitTestVisible="False"
+                    Visibility="Collapsed" />
         </Grid>
 
 

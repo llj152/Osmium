@@ -289,6 +289,9 @@ public sealed partial class RemoteSessionWindow : Window
             case VirtualKey.F:
                 SetFullscreenState(!_isFullscreen);
                 return true;
+            case VirtualKey.H:
+                ToggleFullscreenTopBar();
+                return true;
             case VirtualKey.O:
                 var s = App.Engine.SettingsService.Settings;
                 s.ShowPerformanceOverlay = !s.ShowPerformanceOverlay;
@@ -313,7 +316,7 @@ public sealed partial class RemoteSessionWindow : Window
         }
 
         if (!AreTripleShortcutModifiersDown()) return false;
-        if (key is VirtualKey.M or VirtualKey.Q or VirtualKey.F or VirtualKey.O)
+        if (key is VirtualKey.M or VirtualKey.Q or VirtualKey.F or VirtualKey.O or VirtualKey.H)
         {
             ReleaseAllSwallowedRemoteKeys();
             return ExecuteSessionShortcut(key);

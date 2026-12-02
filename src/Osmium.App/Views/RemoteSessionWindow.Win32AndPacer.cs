@@ -388,7 +388,7 @@ public sealed partial class RemoteSessionWindow : Window
                     VirtualKey vkey = (VirtualKey)vk;
                     bool matchedMouseLockShortcut = tripleMod && vkey == VirtualKey.M;
                     bool matchedOtherTripleShortcut =
-                        isOurFg && tripleMod && (vkey is VirtualKey.Q or VirtualKey.F or VirtualKey.O);
+                        isOurFg && tripleMod && (vkey is VirtualKey.Q or VirtualKey.F or VirtualKey.O or VirtualKey.H);
                     bool matchedF11 = isOurFg && vkey == VirtualKey.F11 && !IsTextInputFocused();
 
                     if (matchedMouseLockShortcut || matchedOtherTripleShortcut || matchedF11)

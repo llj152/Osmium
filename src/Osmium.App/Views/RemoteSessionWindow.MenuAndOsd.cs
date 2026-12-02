@@ -938,7 +938,9 @@ public sealed partial class RemoteSessionWindow : Window
             AppTitleBar.VerticalAlignment = VerticalAlignment.Top;
             AppTitleBar.Padding = new Thickness(12, 0, 12, 0);
             AppTitleBar.Visibility = Visibility.Collapsed;
-            FullscreenTopHoverTrigger.Visibility = Visibility.Visible;
+            // 全屏不再启用顶部悬停触发条：鼠标触顶不弹标题栏，
+            // 避免遮住远端画面最上方几个像素导致无法点击。
+            FullscreenTopHoverTrigger.Visibility = Visibility.Collapsed;
         }
         else
         {
@@ -964,12 +966,32 @@ public sealed partial class RemoteSessionWindow : Window
         });
     }
 
-    private void FullscreenTopHoverTrigger_PointerEntered(object sender, PointerRoutedEventArgs e)
+    /// <summary>
+    /// 全屏下切换顶部控制栏显示状态。默认隐藏，只有显式热键（Ctrl+Alt+Shift+H）才唤出，
+    /// 不再依赖鼠标触顶；唤出后若鼠标进入又离开，沿用原有定时器自动收起。
+    /// </summary>
+    private void ToggleFullscreenTopBar()
     {
         if (!_isFullscreen) return;
-        _pointerInTopBar = true;
+
+        bool show = AppTitleBar.Visibility != Visibility.Visible;
         _fullscreenBarHideTimer.Stop();
-        AppTitleBar.Visibility = Visibility.Visible;
+
+        if (show)
+        {
+            _pointerInTopBar = false;
+            AppTitleBar.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            _pointerInTopBar = false;
+            AppTitleBar.Visibility = Visibility.Collapsed;
+            if (!IsWindowMinimizedOrHidden())
+            {
+                VideoInputSurface.Focus(FocusState.Programmatic);
+            }
+        }
+
         UpdateTitleBarPassthroughRegions();
     }
 
